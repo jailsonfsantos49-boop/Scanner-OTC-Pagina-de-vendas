@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scanner OTC M1</title>
+<style>
+  :root{
+    --bg:#0b0e12; --panel:#161b21; --panel2:#1a140a; --border:#2b333c; --border2:#7a4b00;
+    --text:#e8edf2; --muted:#9aa6b2; --body:#c7cdd4; --green:#1ed48a; --red:#ff5a6e; --warn:#ffb020;
+    --cta:#0b8f55; --cta-h:#0a7a49; --pill-bg:#1e252d;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme: dark; }
+  }
+  :root[data-theme="dark"]{ color-scheme: dark; }
+  html{box-sizing:border-box;scroll-padding-top:env(safe-area-inset-top,0px)}
+  *,*::before,*::after{box-sizing:inherit}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 24px 80px;display:flex;flex-direction:column;gap:40px}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cta);color:#fff;font-weight:700;font-size:18px;padding:16px 28px;border-radius:10px;min-height:44px}
+  .cta:hover{background:var(--cta-h)}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px}
+  .pill{display:inline-block;background:var(--pill-bg);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted)}
+  h2{font-size:22px;margin:0 0 14px}
+  ul,ol{margin:0;padding-left:20px;color:var(--body);font-size:15px;line-height:1.7}
+  .arrow{display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent}
+  .up{border-bottom:12px solid var(--green)}
+  .down{border-top:12px solid var(--red)}
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+  .price{font-size:52px;font-weight:800;color:var(--green);line-height:1}
+  .price small{font-size:20px;color:var(--muted);font-weight:600}
+  .faq div + div{margin-top:16px}
+  .faq b{color:var(--text)}
+  .faq{color:var(--body);font-size:15px;line-height:1.6}
+  .risk{border-color:var(--border2);background:var(--panel2)}
+  .risk p{margin:0;color:var(--warn);font-size:13px;line-height:1.6}
+  .final{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div style="display:flex;gap:10px;align-items:flex-end">
+      <span class="arrow up" aria-hidden="true"></span><span class="arrow down" aria-hidden="true"></span>
+    </div>
+    <h1 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-0.01em">SCANNER OTC M1</h1>
+    <p style="margin:0;color:var(--muted);font-size:17px;max-width:520px">Painel que acompanha o gráfico da Avalon e avisa CALL / PUT em M1, com as regras do seu próprio script — rompimento, pullback, tendência forte, cruzamento de médias e engolfo.</p>
+    <span class="pill">Preço de lançamento</span>
+    <div class="price">R$ 27<small>,00</small></div>
+    <p style="margin:0;color:var(--muted);font-size:13px">Pagamento único · cartão, Pix ou boleto via Kiwify · licença para 1 computador</p>
+    <a class="cta" id="buy1" href="#">Comprar agora</a>
+  </div>
+
+  <div class="card">
+    <h2>O que o scanner faz</h2>
+    <ul>
+      <li>Fica como um painel flutuante por cima do gráfico da Avalon, que você pode arrastar para onde quiser.</li>
+      <li>A cada fechamento de candle M1, confere 5 condições técnicas e avisa CALL ▲ ou PUT ▼ quando uma delas aparece sem a condição oposta.</li>
+      <li>Mostra qual regra gerou o sinal e um backtest nos candles reais daquele ativo, direto na própria Avalon.</li>
+      <li>Permite ligar/desligar cada regra e ajustar os parâmetros (EMA rápida, EMA lenta, corpo mínimo) pela engrenagem do painel.</li>
+      <li>Só lê as cotações da sua sessão já aberta: não clica, não envia ordem, não mexe no seu saldo.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>O que você recebe</h2>
+    <ul>
+      <li>Instalador para Windows (.exe), liberado automaticamente pela Kiwify assim que o pagamento é aprovado.</li>
+      <li>Uma chave de licença, gerada especialmente para o seu computador (enviada pelo WhatsApp após a instalação).</li>
+      <li>Suporte direto pelo WhatsApp para instalar e ativar.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Como funciona depois da compra</h2>
+    <ol>
+      <li>Você paga com cartão, Pix ou boleto, processado pela Kiwify.</li>
+      <li>A Kiwify libera o link do instalador automaticamente, por e-mail e na área de compras.</li>
+      <li>Instala e abre o programa. Na primeira vez aparece um código único do seu computador.</li>
+      <li>Envia esse código pelo WhatsApp.</li>
+      <li>Você recebe sua chave de licença e cola na tela de ativação.</li>
+      <li>Pronto: o painel libera e já pode ser usado sobre o gráfico da Avalon.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <div><b>Como recebo o produto depois de pagar?</b><br>A Kiwify libera o instalador automaticamente por e-mail. A chave de licença vem em seguida pelo WhatsApp, porque ela é gerada especificamente para o seu computador.</div>
+      <div><b>Funciona em qual corretora?</b><br>Na Avalon, lendo os candles M1 da própria sessão aberta no navegador ou no app.</div>
+      <div><b>Posso usar em mais de um computador?</b><br>Cada chave é amarrada a um único computador. Para usar em outro, é preciso solicitar uma nova chave.</div>
+      <div><b>O scanner garante lucro?</b><br>Não. Ele mostra condições técnicas presentes no gráfico e um backtest do próprio ativo; não existe garantia de resultado.</div>
+      <div><b>Preciso de conhecimento técnico para instalar?</b><br>Não. É só baixar, abrir e seguir o passo a passo acima; qualquer dúvida, o suporte ajuda pelo WhatsApp.</div>
+    </div>
+  </div>
+
+  <div class="card risk">
+    <p><b>Aviso de risco.</b> Opções binárias envolvem alto risco de perda e podem levar à perda de todo o valor investido. Este material e este produto têm finalidade exclusivamente educacional, não constituem recomendação de investimento nem promessa de rentabilidade. Opere apenas com dinheiro que você pode perder e valide tudo em conta demo antes de usar em conta real.</p>
+  </div>
+
+  <div class="final">
+    <p style="margin:0;color:var(--muted);font-size:14px">Oferta de lançamento por tempo limitado.</p>
+    <a class="cta" id="buy2" href="#">Comprar agora</a>
+  </div>
+
+</div>
+<script>
+  // Edite aqui quando tiver o link de checkout da Kiwify (ou peça ao Claude para atualizar este artefato).
+  var WHATSAPP = '5571994176951';
+  var KIWIFY_URL = 'https://pay.kiwify.com.br/hcJ9zdN';
+
+  var waMsg = encodeURIComponent('Olá! Quero comprar o Scanner OTC M1 por R$ 27 (preço de lançamento).');
+  var waHref = 'https://wa.me/' + WHATSAPP + '?text=' + waMsg;
+  var buyHref = KIWIFY_URL || waHref;
+  var buyLabel = 'Comprar agora';
+
+  ['buy1', 'buy2'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.href = buyHref;
+    el.textContent = buyLabel;
+  });
+</script>
+</body>
+</html>
