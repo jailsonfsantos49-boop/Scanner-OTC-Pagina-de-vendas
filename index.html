@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scanner OTC M1</title>
+<title>Scanner OTC Dual</title>
 <style>
   :root{
     --bg:#0b0e12; --panel:#161b21; --panel2:#1a140a; --border:#2b333c; --border2:#7a4b00;
@@ -42,6 +42,17 @@
   .risk{border-color:var(--border2);background:var(--panel2)}
   .risk p{margin:0;color:var(--warn);font-size:13px;line-height:1.6}
   .final{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+
+  .capture{margin:0;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#080b10}
+  .capture img{display:block;width:100%;height:auto}
+  .capture figcaption{padding:12px 14px;color:var(--muted);font-size:13px;line-height:1.5}
+  .section-note{color:var(--muted);font-size:14px;line-height:1.55;margin:-4px 0 18px}
+  .patterns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pattern{margin:0;background:#10151c;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .pattern h3{font-size:15px;margin:14px 12px 8px;color:var(--text)}
+  .pattern canvas{display:block;width:100%;height:auto;background:#0a1016}
+  .pattern figcaption{font-size:13px;line-height:1.5;color:var(--body);padding:10px 12px 14px}
+  @media(max-width:580px){.patterns{grid-template-columns:1fr}.card{padding:16px}.wrap{gap:28px;padding:36px 16px 60px}}
 </style>
 </head>
 <body>
@@ -51,7 +62,7 @@
     <div style="display:flex;gap:10px;align-items:flex-end">
       <span class="arrow up" aria-hidden="true"></span><span class="arrow down" aria-hidden="true"></span>
     </div>
-    <h1 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-0.01em">SCANNER OTC M1</h1>
+    <h1 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-0.01em">SCANNER OTC DUAL</h1>
     <p style="margin:0;color:var(--muted);font-size:17px;max-width:520px">Painel que acompanha o gráfico da Avalon ou da Hezilex e avisa CALL / PUT em M1 ou M5 — com um seletor no próprio painel para trocar entre as duas expirações — com as regras do seu próprio script: rompimento, pullback, tendência forte, cruzamento de médias e engolfo.</p>
     <span class="pill">Preço de lançamento</span>
     <div class="price">R$ 27<small>,00</small></div>
@@ -71,6 +82,47 @@
     </ul>
   </div>
 
+
+  <section class="card" aria-labelledby="scanner-demo">
+    <h2 id="scanner-demo">Scanner OTC Dual em funcionamento</h2>
+    <p class="section-note">Painel de monitoramento na plataforma Hezilex, com seleção M1/M5 e acompanhamento dos ativos.</p>
+    <figure class="capture">
+      <img src="scanner-otc-dual-hezilex.webp" width="1270" height="870" alt="Captura do Scanner OTC em funcionamento na Hezilex, monitorando três ativos e coletando candles." loading="lazy">
+      <figcaption>Captura real de monitoramento em conta demo, com informações pessoais removidas do enquadramento. O painel está coletando dados; a imagem não representa sinal de entrada nem resultado financeiro.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" aria-labelledby="pattern-title">
+    <h2 id="pattern-title">5 padrões técnicos identificados pelo scanner</h2>
+    <p class="section-note">Exemplos educacionais com candles simulados, para entender as condições analisadas. Não são sinais reais nem demonstração de rentabilidade.</p>
+    <div class="patterns">
+      <figure class="pattern">
+        <h3>Rompimento</h3>
+        <canvas id="chart-breakout" width="600" height="285" role="img" aria-label="Candles rompendo uma resistência horizontal.">Rompimento de resistência.</canvas>
+        <figcaption>O preço supera um nível de resistência ou suporte observado no gráfico.</figcaption>
+      </figure>
+      <figure class="pattern">
+        <h3>Pullback na EMA</h3>
+        <canvas id="chart-pullback" width="600" height="285" role="img" aria-label="Candles recuando em direção à média móvel exponencial durante uma tendência de alta.">Pullback na EMA.</canvas>
+        <figcaption>Recuo temporário em direção à média móvel, seguido de possível retomada da tendência.</figcaption>
+      </figure>
+      <figure class="pattern">
+        <h3>Tendência forte</h3>
+        <canvas id="chart-trend" width="600" height="285" role="img" aria-label="Sequência de candles com máximas e mínimas ascendentes.">Tendência de alta.</canvas>
+        <figcaption>Movimento direcional com sequência de máximas e mínimas ascendentes ou descendentes.</figcaption>
+      </figure>
+      <figure class="pattern">
+        <h3>Cruzamento de médias</h3>
+        <canvas id="chart-cross" width="600" height="285" role="img" aria-label="Média móvel rápida cruzando uma média móvel lenta.">Cruzamento de médias móveis.</canvas>
+        <figcaption>A média móvel rápida cruza a lenta, indicando uma possível mudança na direção do mercado.</figcaption>
+      </figure>
+      <figure class="pattern">
+        <h3>Engolfo</h3>
+        <canvas id="chart-engulf" width="600" height="285" role="img" aria-label="Candle de alta cujo corpo engloba o corpo do candle anterior de baixa.">Padrão de engolfo.</canvas>
+        <figcaption>O corpo de um candle engloba o corpo do anterior, podendo indicar reversão ou mudança de pressão.</figcaption>
+      </figure>
+    </div>
+  </section>
   <div class="card">
     <h2>O que você recebe</h2>
     <ul>
@@ -119,7 +171,7 @@
   var WHATSAPP = '5571994176951';
   var KIWIFY_URL = 'https://pay.kiwify.com.br/iUuJmLT';
 
-  var waMsg = encodeURIComponent('Olá! Quero comprar o Scanner OTC M1 por R$ 27 (preço de lançamento).');
+  var waMsg = encodeURIComponent('Olá! Quero comprar o Scanner OTC Dual por R$ 27 (preço de lançamento).');
   var waHref = 'https://wa.me/' + WHATSAPP + '?text=' + waMsg;
   var buyHref = KIWIFY_URL || waHref;
   var buyLabel = 'Comprar agora';
@@ -129,6 +181,41 @@
     el.href = buyHref;
     el.textContent = buyLabel;
   });
+
+  // Exemplos didáticos: séries sintéticas, sem cotações reais.
+  (function(){
+    var charts=[
+      {id:'chart-breakout', pairs:[[36,45],[45,51],[51,55],[55,47],[47,57],[57,52],[52,68],[68,76]],level:60,levelName:'Resistência',focus:6},
+      {id:'chart-pullback', pairs:[[27,36],[36,45],[45,57],[57,66],[66,57],[57,51],[51,65],[65,77]],emas:[0.28],focus:5},
+      {id:'chart-trend', pairs:[[24,34],[34,43],[43,39],[39,51],[51,62],[62,57],[57,71],[71,79]],focus:7},
+      {id:'chart-cross',pairs:[[68,62],[62,54],[54,45],[45,39],[39,45],[45,53],[53,64],[64,74],[74,80]],emas:[0.52,0.20]},
+      {id:'chart-engulf',pairs:[[65,59],[59,53],[53,47],[47,49],[53,47],[45,60]],focus:5,engulf:true}
+    ];
+    function draw(cfg){
+      var c=document.getElementById(cfg.id); if(!c)return;
+      var ctx=c.getContext('2d'); if(!ctx)return;
+      var w=c.width,h=c.height, l=33,r=w-30,t=35,b=h-40, n=cfg.pairs.length;
+      var x=function(i){return l+(r-l)*(i+0.5)/n;};
+      var y=function(v){return b-(v-10)/80*(b-t);};
+      ctx.fillStyle='#0a1016';ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle='#1c2a36';ctx.lineWidth=1;
+      [20,40,60,80].forEach(function(v){ctx.beginPath();ctx.moveTo(l,y(v));ctx.lineTo(r,y(v));ctx.stroke();});
+      for(var i=0;i<n;i++){ctx.beginPath();ctx.moveTo(x(i),t);ctx.lineTo(x(i),b);ctx.stroke();}
+      if(cfg.focus!==undefined){var first=cfg.engulf?cfg.focus-1:cfg.focus;var step=(r-l)/n;ctx.fillStyle='rgba(250,183,66,.09)';ctx.fillRect(x(first)-step*.43,t,(cfg.engulf?1.86:.86)*step,b-t);}
+      if(cfg.level){ctx.strokeStyle='#f6b845';ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(l,y(cfg.level));ctx.lineTo(r,y(cfg.level));ctx.stroke();ctx.setLineDash([]);ctx.font='22px system-ui';ctx.fillStyle='#f6b845';ctx.fillText(cfg.levelName,l+4,y(cfg.level)-7);}
+      cfg.pairs.forEach(function(p,i){
+        var o=p[0],cl=p[1],hi=Math.max(o,cl)+4+(i%3),lo=Math.min(o,cl)-4-(i%2),col=cl>=o?'#1ed48a':'#ff5a6e';
+        ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x(i),y(hi));ctx.lineTo(x(i),y(lo));ctx.stroke();
+        ctx.fillStyle=col;var bw=Math.min(24,(r-l)/n*.45);ctx.fillRect(x(i)-bw/2,Math.min(y(o),y(cl)),bw,Math.max(3,Math.abs(y(o)-y(cl))));
+      });
+      (cfg.emas||[]).forEach(function(alpha,j){
+        var prev=cfg.pairs[0][1], color=j?'#4da6ff':'#f6b845';ctx.beginPath();ctx.lineWidth=3.5;ctx.strokeStyle=color;
+        cfg.pairs.forEach(function(p,i){prev=alpha*p[1]+(1-alpha)*prev; if(i===0)ctx.moveTo(x(i),y(prev));else ctx.lineTo(x(i),y(prev));});ctx.stroke();
+        ctx.fillStyle=color;ctx.font='21px system-ui';ctx.fillText(cfg.emas.length>1?(j?'EMA lenta':'EMA rápida'):'EMA',l+j*190,h-12);
+      });
+    }
+    charts.forEach(draw);
+  })();
 </script>
 </body>
 </html>
