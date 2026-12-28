@@ -44,6 +44,8 @@
   .final{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 
   .capture{margin:0;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#080b10}
+  .capture + .capture{margin-top:16px}
+  .capture a{display:block;cursor:zoom-in}
   .capture img{display:block;width:100%;height:auto}
   .capture figcaption{padding:12px 14px;color:var(--muted);font-size:13px;line-height:1.5}
   .section-note{color:var(--muted);font-size:14px;line-height:1.55;margin:-4px 0 18px}
@@ -85,10 +87,14 @@
 
   <section class="card" aria-labelledby="scanner-demo">
     <h2 id="scanner-demo">Scanner OTC Dual em funcionamento</h2>
-    <p class="section-note">Painel de monitoramento na plataforma Hezilex, com seleção M1/M5 e acompanhamento dos ativos.</p>
+    <p class="section-note">Capturas reais do scanner nas plataformas Hezilex e Avalon, com seleção M1/M5 e acompanhamento dos ativos. Clique nas imagens para ampliar.</p>
     <figure class="capture">
-      <img src="scanner-otc-dual-hezilex.webp" width="1270" height="870" alt="Captura do Scanner OTC em funcionamento na Hezilex, monitorando três ativos e coletando candles." loading="lazy">
+      <a href="scanner-otc-dual-hezilex.webp" target="_blank" rel="noopener"><img src="scanner-otc-dual-hezilex.webp" width="1270" height="870" alt="Captura do Scanner OTC em funcionamento na Hezilex, monitorando três ativos e coletando candles." loading="lazy"></a>
       <figcaption>Captura real de monitoramento em conta demo, com informações pessoais removidas do enquadramento. O painel está coletando dados; a imagem não representa sinal de entrada nem resultado financeiro.</figcaption>
+    </figure>
+    <figure class="capture">
+      <a href="scanner-otc-dual-avalon.webp" target="_blank" rel="noopener"><img src="scanner-otc-dual-avalon.webp" width="1674" height="862" alt="Captura real do Scanner OTC na Avalon em M5, com gráfico do ativo INTEL-OTC e indicação PUT em andamento." loading="lazy"></a>
+      <figcaption><strong>Avalon — M5.</strong> Captura real do painel exibindo uma indicação PUT em andamento, com monitoramento de ativos, backtest e histórico de sinais. A indicação exibida não comprova ganho nem garante resultados futuros.</figcaption>
     </figure>
   </section>
 
